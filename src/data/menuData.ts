@@ -1,3 +1,5 @@
+import { IMAGES } from './images'
+
 export interface MenuItem {
   id: string
   name: string
@@ -28,9 +30,6 @@ export const menuCategories: MenuCategory[] = [
   { id: 'desserts', label: 'Desserts', icon: '🍮' },
 ]
 
-const img = (id: string, w = 600) =>
-  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`
-
 export const menuItems: MenuItem[] = [
   // Popular / Featured
   {
@@ -38,7 +37,7 @@ export const menuItems: MenuItem[] = [
     name: 'Dumba Karahi',
     description: 'Whole lamb cooked in traditional karahi with rich, aromatic spices. A house specialty.',
     category: 'popular',
-    image: img('1610057099443-fde8c4d50f91'),
+    image: IMAGES.dumbaKarahi,
     popular: true,
     featured: true,
     priceOnRequest: true,
@@ -48,7 +47,7 @@ export const menuItems: MenuItem[] = [
     name: 'Mutton Rosh',
     description: 'Slow-cooked mutton in a deeply flavorful, traditional preparation.',
     category: 'popular',
-    image: img('1606755962773-d324e0a13086'),
+    image: IMAGES.muttonRosh,
     popular: true,
     featured: true,
     priceOnRequest: true,
@@ -59,7 +58,7 @@ export const menuItems: MenuItem[] = [
     name: 'Chicken Karahi',
     description: 'Tender chicken cooked in a wok with tomatoes, ginger, and green chilies.',
     category: 'karahi',
-    image: img('1565557623262-b51c2513a641'),
+    image: IMAGES.chickenKarahi,
     popular: true,
     priceOnRequest: true,
   },
@@ -68,7 +67,7 @@ export const menuItems: MenuItem[] = [
     name: 'Mutton Karahi',
     description: 'Mutton simmered in a classic karahi with fragrant spices and fresh coriander.',
     category: 'karahi',
-    image: img('1631452180519-c014fe946bc7'),
+    image: IMAGES.muttonKarahi,
     priceOnRequest: true,
   },
   // BBQ
@@ -77,7 +76,7 @@ export const menuItems: MenuItem[] = [
     name: 'Seekh Kebab',
     description: 'Minced meat skewers grilled over open flame with herbs and spices.',
     category: 'bbq',
-    image: img('1551218808-94e220e084d2'),
+    image: IMAGES.seekhKebab,
     popular: true,
     priceOnRequest: true,
   },
@@ -86,7 +85,7 @@ export const menuItems: MenuItem[] = [
     name: 'Chicken Tikka',
     description: 'Marinated chicken pieces char-grilled to perfection.',
     category: 'bbq',
-    image: img('1599487488170-d11ec9c172f0'),
+    image: IMAGES.chickenTikka,
     priceOnRequest: true,
   },
   {
@@ -94,7 +93,7 @@ export const menuItems: MenuItem[] = [
     name: 'Malai Boti',
     description: 'Creamy, marinated chicken cubes grilled with a smoky finish.',
     category: 'bbq',
-    image: img('1555939594-58d7cb561ad1'),
+    image: IMAGES.malaiBoti,
     priceOnRequest: true,
   },
   // Mutton
@@ -103,7 +102,7 @@ export const menuItems: MenuItem[] = [
     name: 'Mutton Curry',
     description: 'Classic mutton curry slow-cooked in a rich, spiced gravy.',
     category: 'mutton',
-    image: img('1589302168068-964664d93dc0'),
+    image: IMAGES.muttonCurry,
     priceOnRequest: true,
   },
   {
@@ -111,7 +110,7 @@ export const menuItems: MenuItem[] = [
     name: 'Mutton Paya',
     description: 'Traditional trotter stew, rich and hearty.',
     category: 'mutton',
-    image: img('1535732759880-bbd5c7265e3f'),
+    image: IMAGES.muttonPaya,
     priceOnRequest: true,
   },
   // Chicken
@@ -120,7 +119,7 @@ export const menuItems: MenuItem[] = [
     name: 'Chicken Curry',
     description: 'Home-style chicken curry with a comforting, spiced gravy.',
     category: 'chicken',
-    image: img('1569058242253-92a9c755a0ec'),
+    image: IMAGES.chickenCurry,
     priceOnRequest: true,
   },
   {
@@ -128,7 +127,7 @@ export const menuItems: MenuItem[] = [
     name: 'Chicken Handi',
     description: 'Chicken slow-cooked in a clay pot with yogurt and aromatic spices.',
     category: 'chicken',
-    image: img('1473093226795-af9932fe5856'),
+    image: IMAGES.chickenHandi,
     priceOnRequest: true,
   },
   // Rice
@@ -137,7 +136,7 @@ export const menuItems: MenuItem[] = [
     name: 'Biryani',
     description: 'Fragrant basmati rice layered with spiced meat and saffron.',
     category: 'rice',
-    image: img('1551183053-bf91a1d81141'),
+    image: IMAGES.biryani,
     popular: true,
     priceOnRequest: true,
   },
@@ -146,7 +145,7 @@ export const menuItems: MenuItem[] = [
     name: 'Pulao',
     description: 'Aromatic rice cooked with tender meat and whole spices.',
     category: 'rice',
-    image: img('1604908176997-125f25cc6f3d'),
+    image: IMAGES.pulao,
     priceOnRequest: true,
   },
   // Breads
@@ -155,7 +154,7 @@ export const menuItems: MenuItem[] = [
     name: 'Naan',
     description: 'Freshly baked in tandoor — plain, butter, or garlic.',
     category: 'breads',
-    image: img('1601050690597-df0568f70950'),
+    image: IMAGES.naan,
     priceOnRequest: true,
   },
   {
@@ -163,7 +162,7 @@ export const menuItems: MenuItem[] = [
     name: 'Tandoori Roti',
     description: 'Whole wheat bread baked in traditional clay tandoor.',
     category: 'breads',
-    image: img('1540189549336-e6e99c3679fe'),
+    image: IMAGES.tandooriRoti,
     priceOnRequest: true,
   },
   // Drinks
@@ -172,7 +171,7 @@ export const menuItems: MenuItem[] = [
     name: 'Doodh Pati Chai',
     description: 'Rich, creamy Pakistani-style milk tea.',
     category: 'drinks',
-    image: img('1571934811356-5cc061b6821f'),
+    image: IMAGES.chai,
     popular: true,
     priceOnRequest: true,
   },
@@ -181,7 +180,7 @@ export const menuItems: MenuItem[] = [
     name: 'Lassi',
     description: 'Refreshing yogurt drink — sweet or salty.',
     category: 'drinks',
-    image: img('1481931098730-318b6f776db0'),
+    image: IMAGES.lassi,
     priceOnRequest: true,
   },
   // Desserts
@@ -190,7 +189,7 @@ export const menuItems: MenuItem[] = [
     name: 'Gulab Jamun',
     description: 'Soft, warm milk dumplings soaked in cardamom syrup.',
     category: 'desserts',
-    image: img('1467003909585-2f8a72700288'),
+    image: IMAGES.gulabJamun,
     priceOnRequest: true,
   },
   {
@@ -198,7 +197,7 @@ export const menuItems: MenuItem[] = [
     name: 'Kheer',
     description: 'Traditional rice pudding with cardamom and nuts.',
     category: 'desserts',
-    image: img('1455619452474-d2be8b1e70cd'),
+    image: IMAGES.kheer,
     priceOnRequest: true,
   },
 ]

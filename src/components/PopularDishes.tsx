@@ -1,19 +1,20 @@
 import { motion } from 'framer-motion'
 import { ScrollReveal } from './ui/ScrollReveal'
 import { SmartImage } from './ui/SmartImage'
+import { IMAGES } from '../data/images'
 
 const dishes = [
   {
     name: 'Dumba Karahi',
     label: 'Popular',
     description: 'Whole lamb prepared in a traditional karahi with aromatic spices — a signature dish of Dua Restaurant. Slow-cooked for depth of flavor and served sizzling.',
-    image: 'https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&w=900&q=80',
+    image: IMAGES.dumbaKarahi,
   },
   {
     name: 'Mutton Rosh',
     label: 'Recommended',
     description: 'A deeply flavorful, slow-cooked mutton preparation that captures the essence of traditional Pakistani home cooking.',
-    image: 'https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?auto=format&fit=crop&w=900&q=80',
+    image: IMAGES.muttonRosh,
   },
 ]
 

@@ -1,18 +1,19 @@
 import { useState, useEffect, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ScrollReveal } from './ui/ScrollReveal'
+import { IMAGES } from '../data/images'
 import { SmartImage } from './ui/SmartImage'
 
 const galleryImages = [
-  { src: 'https://images.unsplash.com/photo-1551218808-94e220e084d2?auto=format&fit=crop&w=800&q=80', alt: 'Grilled BBQ skewers at Dua Restaurant', category: 'Food' },
-  { src: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=600&q=80', alt: 'Traditional karahi dish', category: 'Food' },
-  { src: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=80', alt: 'Restaurant interior', category: 'Interior' },
-  { src: 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=800&q=80', alt: 'Chicken tikka', category: 'Food' },
-  { src: 'https://images.unsplash.com/photo-1559329007-40df8a9345d8?auto=format&fit=crop&w=600&q=80', alt: 'Restaurant exterior', category: 'Exterior' },
-  { src: 'https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=600&q=80', alt: 'Doodh Pati Chai', category: 'Drinks' },
-  { src: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=80', alt: 'Fresh naan bread from tandoor', category: 'Food' },
-  { src: 'https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=600&q=80', alt: 'Gulab Jamun dessert', category: 'Desserts' },
-  { src: 'https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?auto=format&fit=crop&w=800&q=80', alt: 'Chicken curry', category: 'Food' },
+  { src: IMAGES.gallery1, alt: 'Grilled BBQ skewers at Dua Restaurant', category: 'Food' },
+  { src: IMAGES.muttonKarahi, alt: 'Traditional karahi dish', category: 'Food' },
+  { src: IMAGES.gallery3, alt: 'Restaurant interior', category: 'Interior' },
+  { src: IMAGES.chickenTikka, alt: 'Chicken tikka', category: 'Food' },
+  { src: IMAGES.gallery5, alt: 'Restaurant exterior', category: 'Exterior' },
+  { src: IMAGES.chai, alt: 'Doodh Pati Chai', category: 'Drinks' },
+  { src: IMAGES.naan, alt: 'Fresh naan bread from tandoor', category: 'Food' },
+  { src: IMAGES.gulabJamun, alt: 'Gulab Jamun dessert', category: 'Desserts' },
+  { src: IMAGES.chickenCurry, alt: 'Chicken curry', category: 'Food' },
 ]
 
 export function Gallery() {

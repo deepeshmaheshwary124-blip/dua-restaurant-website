@@ -3,8 +3,9 @@ import { useRef } from 'react'
 import { ScrollReveal } from './ui/ScrollReveal'
 import { SmartImage } from './ui/SmartImage'
 
-const aboutImg = 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80'
-const aboutImg2 = 'https://images.unsplash.com/photo-1559329007-40df8a9345d8?auto=format&fit=crop&w=600&q=80'
+import { IMAGES } from '../data/images'
+const aboutImg = IMAGES.about1
+const aboutImg2 = IMAGES.about2
 
 export function About() {
   const ref = useRef<HTMLDivElement>(null)
