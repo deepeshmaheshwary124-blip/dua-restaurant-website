@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-charcoal-950 text-cream-100 font-body;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    @apply bg-gold-500/30 text-cream-50;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-md border border-white/10;
+  }
+
+  .section-padding {
+    @apply px-4 sm:px-6 lg:px-12 xl:px-20;
+  }
+
+  .heading-display {
+    @apply font-display font-bold tracking-tight;
+  }
+
+  .gold-text {
+    @apply text-gold-400;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full
+           bg-gold-500 text-charcoal-950 font-semibold text-sm tracking-wide
+           transition-all duration-300 hover:bg-gold-400 hover:shadow-lg hover:shadow-gold-500/20
+           active:scale-95;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full
+           border border-white/20 text-cream-100 font-medium text-sm tracking-wide
+           transition-all duration-300 hover:bg-white/10 hover:border-white/30
+           active:scale-95;
+  }
+
+  .nav-link {
+    @apply relative text-sm font-medium text-cream-200/70 transition-colors duration-200
+           hover:text-cream-50 cursor-pointer;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0f0c09;
+}
+::-webkit-scrollbar-thumb {
+  background: #3d372d;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #534c40;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Image loading shimmer */
+.img-shimmer {
+  background: linear-gradient(90deg, #1a1612 0%, #2a251e 50%, #1a1612 100%);
+  background-size: 1000px 100%;
+  animation: shimmer 2s linear infinite;
+}
