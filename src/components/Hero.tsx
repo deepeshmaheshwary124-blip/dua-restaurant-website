@@ -8,7 +8,7 @@ interface HeroProps {
   onNavigate: (id: string) => void
 }
 
-const heroBg = 'https://images.unsplash.com/photo-1544025162-d7669428506f?auto=format&fit=crop&w=1920&q=80'
+const heroBg = 'https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1920&q=80'
 
 export function Hero({ onNavigate }: HeroProps) {
   const ref = useRef<HTMLElement>(null)

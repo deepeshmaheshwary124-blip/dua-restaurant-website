@@ -13,7 +13,7 @@ const dishes = [
     name: 'Mutton Rosh',
     label: 'Recommended',
     description: 'A deeply flavorful, slow-cooked mutton preparation that captures the essence of traditional Pakistani home cooking.',
-    image: 'https://images.unsplash.com/photo-1574484284002-953d9245670e?auto=format&fit=crop&w=900&q=80',
+    image: 'https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?auto=format&fit=crop&w=900&q=80',
   },
 ]
 
