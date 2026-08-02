@@ -10,8 +10,10 @@ const navLinks = [
   { id: 'contact', label: 'Contact' },
 ]
 
+import type { PageId } from '../App'
+
 interface FooterProps {
-  onNavigate: (id: string) => void
+  onNavigate: (id: PageId) => void
 }
 
 export function Footer({ onNavigate }: FooterProps) {

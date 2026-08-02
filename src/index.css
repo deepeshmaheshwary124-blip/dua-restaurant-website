@@ -7,15 +7,29 @@
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    /* Momentum scrolling for iOS */
+    -webkit-overflow-scrolling: touch;
   }
 
   body {
     @apply bg-charcoal-950 text-cream-100 font-body;
     overflow-x: hidden;
+    /* Prevent overscroll bounce on mobile */
+    overscroll-behavior-y: none;
+    /* Touch optimization */
+    -webkit-tap-highlight-color: transparent;
+    touch-action: pan-y pan-x;
   }
 
   ::selection {
     @apply bg-gold-500/30 text-cream-50;
+  }
+
+  /* Ensure tap targets are at least 44px on mobile */
+  @media (max-width: 768px) {
+    button, a.btn-primary, a.btn-outline {
+      min-height: 44px;
+    }
   }
 }
 
@@ -69,6 +83,15 @@
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
 }
 
 /* Custom scrollbar */
@@ -98,9 +121,25 @@
   }
 }
 
+/* Mobile animation optimization — reduce heavy animations on small screens */
+@media (max-width: 768px) {
+  .animate-float-slow,
+  .animate-float-medium,
+  .animate-float-fast {
+    animation: none;
+  }
+}
+
 /* Image loading shimmer */
 .img-shimmer {
   background: linear-gradient(90deg, #1a1612 0%, #2a251e 50%, #1a1612 100%);
   background-size: 1000px 100%;
   animation: shimmer 2s linear infinite;
+}
+
+/* Smooth font rendering on mobile */
+@media (max-width: 768px) {
+  body {
+    text-rendering: optimizeSpeed;
+  }
 }
