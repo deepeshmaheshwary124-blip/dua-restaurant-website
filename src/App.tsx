@@ -13,6 +13,8 @@ import { Location } from './components/Location'
 import { Contact } from './components/Contact'
 import { FloatingActions } from './components/FloatingActions'
 import { Footer } from './components/Footer'
+import { Preloader } from './components/ui/Preloader'
+import { ScrollProgress } from './components/ui/ScrollProgress'
 
 const sectionIds = ['home', 'about', 'menu', 'gallery', 'reviews', 'contact']
 
@@ -28,6 +30,8 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-charcoal-950">
+      <Preloader />
+      <ScrollProgress />
       <Navbar activeSection={activeSection} onNavigate={handleNavigate} />
       <main>
         <Hero onNavigate={handleNavigate} />
@@ -38,7 +42,7 @@ export default function App() {
         <Gallery />
         <Experience />
         <Reviews />
-        <Location onNavigate={handleNavigate} />
+        <Location />
         <Contact />
       </main>
       <Footer onNavigate={handleNavigate} />

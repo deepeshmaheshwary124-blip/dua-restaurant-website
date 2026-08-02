@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { WHATSAPP_LINKS, PHONE_LINK, RESTAURANT } from '../data/restaurantInfo'
 
 const navLinks = [
   { id: 'home', label: 'Home' },
@@ -43,7 +44,7 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
         transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.3 }}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           scrolled
-            ? 'bg-charcoal-950/80 backdrop-blur-xl border-b border-white/5 py-3'
+            ? 'bg-charcoal-950/85 backdrop-blur-xl border-b border-white/5 py-3'
             : 'bg-transparent py-5'
         }`}
       >
@@ -54,7 +55,7 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
             className="flex items-center gap-3 group"
             aria-label="Dua Restaurant Maripur home"
           >
-            <div className="relative w-11 h-11 rounded-full bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center shadow-lg shadow-gold-500/20 transition-transform duration-300 group-hover:scale-105">
+            <div className="relative w-11 h-11 rounded-full bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center shadow-lg shadow-gold-500/20 transition-transform duration-300 group-hover:scale-105 group-hover:rotate-3">
               <span className="font-display font-bold text-charcoal-950 text-xl">D</span>
             </div>
             <div className="hidden sm:block text-left">
@@ -83,9 +84,9 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
 
           {/* Desktop CTA */}
           <div className="hidden lg:flex items-center gap-3">
-            <button onClick={() => handleNavClick('contact')} className="btn-primary text-xs px-5 py-2.5">
+            <a href={WHATSAPP_LINKS.order} target="_blank" rel="noopener noreferrer" className="btn-primary text-xs px-5 py-2.5">
               Order on WhatsApp
-            </button>
+            </a>
           </div>
 
           {/* Mobile Hamburger */}
@@ -138,10 +139,14 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
                   </motion.button>
                 ))}
               </div>
-              <div className="p-6 border-t border-white/5">
-                <button onClick={() => handleNavClick('contact')} className="btn-primary w-full">
+              <div className="p-6 border-t border-white/5 space-y-3">
+                <a href={WHATSAPP_LINKS.order} target="_blank" rel="noopener noreferrer" className="btn-primary w-full">
                   Order on WhatsApp
-                </button>
+                </a>
+                <a href={PHONE_LINK} className="btn-outline w-full">
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
+                  Call: {RESTAURANT.phoneLocal}
+                </a>
                 <p className="text-center text-xs text-cream-200/40 mt-4 font-urdu">دعا ریسٹورینٹ</p>
               </div>
             </motion.div>

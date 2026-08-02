@@ -1,6 +1,5 @@
 import { ScrollReveal } from './ui/ScrollReveal'
-
-const googleMapsUrl = 'https://www.google.com/maps/search/?api=1&query=Dua+Restaurant+Maripur+Mauripur+Road+Karachi'
+import { RESTAURANT, WHATSAPP_LINKS, PHONE_LINK } from '../data/restaurantInfo'
 
 const navLinks = [
   { id: 'home', label: 'Home' },
@@ -64,11 +63,14 @@ export function Footer({ onNavigate }: FooterProps) {
                 <p className="text-sm text-cream-200/60 leading-relaxed">
                   Mauripur Rd, Hingorabad Lyari,<br />Karachi, Pakistan
                 </p>
-                <a href={googleMapsUrl} target="_blank" rel="noopener noreferrer" className="text-sm text-gold-400 hover:text-gold-300 transition-colors block">
+                <a href={RESTAURANT.googleMapsUrl} target="_blank" rel="noopener noreferrer" className="text-sm text-gold-400 hover:text-gold-300 transition-colors block">
                   Get Directions →
                 </a>
-                <a href="https://wa.me/920000000000" target="_blank" rel="noopener noreferrer" className="text-sm text-gold-400 hover:text-gold-300 transition-colors block">
+                <a href={WHATSAPP_LINKS.general} target="_blank" rel="noopener noreferrer" className="text-sm text-gold-400 hover:text-gold-300 transition-colors block">
                   WhatsApp →
+                </a>
+                <a href={PHONE_LINK} className="text-sm text-gold-400 hover:text-gold-300 transition-colors block">
+                  Call: {RESTAURANT.phoneLocal} →
                 </a>
               </div>
               <div className="flex items-center gap-2 mt-5 px-3 py-2 rounded-full bg-emerald-500/10 border border-emerald-500/20 w-fit">

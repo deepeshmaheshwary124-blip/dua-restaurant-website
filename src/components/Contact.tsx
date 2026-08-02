@@ -1,16 +1,15 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { ScrollReveal } from './ui/ScrollReveal'
-
-const googleMapsUrl = 'https://www.google.com/maps/search/?api=1&query=Dua+Restaurant+Maripur+Mauripur+Road+Karachi'
+import { RESTAURANT, WHATSAPP_LINKS, PHONE_LINK, whatsappLinkWithMessage } from '../data/restaurantInfo'
 
 export function Contact() {
   const [form, setForm] = useState({ name: '', phone: '', guests: '2', message: '' })
   const [touched, setTouched] = useState<Record<string, boolean>>({})
 
   const buildWhatsAppLink = () => {
-    const text = `Assalam o Alaikum Dua Restaurant!%0A%0AName: ${encodeURIComponent(form.name || '—')}%0APhone: ${encodeURIComponent(form.phone || '—')}%0AGuests: ${encodeURIComponent(form.guests || '—')}%0AMessage: ${encodeURIComponent(form.message || '—')}`
-    return `https://wa.me/920000000000?text=${text}`
+    const msg = `Assalam o Alaikum Dua Restaurant!\n\nName: ${form.name || '—'}\nPhone: ${form.phone || '—'}\nGuests: ${form.guests}\nMessage: ${form.message || '—'}`
+    return whatsappLinkWithMessage(msg)
   }
 
   const handleSubmit = () => {
@@ -41,7 +40,7 @@ export function Contact() {
             </ScrollReveal>
             <ScrollReveal delay={0.15}>
               <p className="text-cream-200/60 max-w-lg mx-auto mt-4">
-                Have a question, want to place an order, or planning a gathering? Send us a message on WhatsApp — we'll get back to you quickly.
+                Have a question, want to place an order, or planning a gathering? Reach out — we'll get back to you quickly.
               </p>
             </ScrollReveal>
           </div>
@@ -138,11 +137,13 @@ export function Contact() {
             {/* Quick contact actions */}
             <ScrollReveal delay={0.15}>
               <div className="flex flex-col gap-4 h-full">
+                {/* WhatsApp */}
                 <motion.a
-                  href="https://wa.me/920000000000"
+                  href={WHATSAPP_LINKS.inquiry}
                   target="_blank"
                   rel="noopener noreferrer"
                   whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
                   className="group rounded-2xl bg-charcoal-800/40 border border-white/5 p-6 hover:border-emerald-500/20 transition-all duration-500 flex items-center gap-4"
                 >
                   <div className="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center flex-shrink-0 group-hover:bg-emerald-500/15 transition-colors">
@@ -154,9 +155,11 @@ export function Contact() {
                   </div>
                 </motion.a>
 
+                {/* Call */}
                 <motion.a
-                  href="tel:+920000000000"
+                  href={PHONE_LINK}
                   whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
                   className="group rounded-2xl bg-charcoal-800/40 border border-white/5 p-6 hover:border-gold-500/20 transition-all duration-500 flex items-center gap-4"
                 >
                   <div className="w-12 h-12 rounded-xl bg-gold-500/10 flex items-center justify-center flex-shrink-0 group-hover:bg-gold-500/15 transition-colors">
@@ -164,15 +167,17 @@ export function Contact() {
                   </div>
                   <div>
                     <p className="font-display font-semibold text-cream-50">Call Restaurant</p>
-                    <p className="text-sm text-cream-200/50">Phone number to be added</p>
+                    <p className="text-sm text-cream-200/50">{RESTAURANT.phoneLocal}</p>
                   </div>
                 </motion.a>
 
+                {/* Directions */}
                 <motion.a
-                  href={googleMapsUrl}
+                  href={RESTAURANT.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
                   className="group rounded-2xl bg-charcoal-800/40 border border-white/5 p-6 hover:border-gold-500/20 transition-all duration-500 flex items-center gap-4"
                 >
                   <div className="w-12 h-12 rounded-xl bg-gold-500/10 flex items-center justify-center flex-shrink-0 group-hover:bg-gold-500/15 transition-colors">

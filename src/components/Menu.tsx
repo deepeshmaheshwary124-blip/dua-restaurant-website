@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { menuCategories, menuItems } from '../data/menuData'
 import { SmartImage } from './ui/SmartImage'
 import { ScrollReveal } from './ui/ScrollReveal'
+import { whatsappLinkForOrder, WHATSAPP_LINKS } from '../data/restaurantInfo'
 
 interface MenuProps {
   onNavigate: (id: string) => void
@@ -55,7 +56,6 @@ export function Menu({ onNavigate }: MenuProps) {
 
           {/* Search + Category tabs */}
           <div className="flex flex-col gap-6 mb-10">
-            {/* Search */}
             <ScrollReveal>
               <div className="relative max-w-md mx-auto w-full">
                 <svg className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-cream-200/40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
@@ -69,7 +69,6 @@ export function Menu({ onNavigate }: MenuProps) {
               </div>
             </ScrollReveal>
 
-            {/* Category tabs */}
             <ScrollReveal delay={0.1}>
               <div className="flex gap-2 overflow-x-auto no-scrollbar pb-2 justify-start lg:justify-center">
                 {menuCategories.map((cat) => (
@@ -104,9 +103,7 @@ export function Menu({ onNavigate }: MenuProps) {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.9 }}
                   transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                  className={`group relative rounded-2xl overflow-hidden bg-charcoal-800/40 border border-white/5 hover:border-gold-500/20 transition-all duration-500 hover:shadow-2xl hover:shadow-black/30 ${
-                    item.featured ? 'sm:col-span-2 lg:col-span-1' : ''
-                  }`}
+                  className="group relative rounded-2xl overflow-hidden bg-charcoal-800/40 border border-white/5 hover:border-gold-500/20 transition-all duration-500 hover:shadow-2xl hover:shadow-black/30 hover:-translate-y-1"
                 >
                   {/* Image */}
                   <div className="relative h-48 sm:h-56 overflow-hidden">
@@ -135,13 +132,15 @@ export function Menu({ onNavigate }: MenuProps) {
                       ) : (
                         <span className="text-sm font-semibold text-gold-400">—</span>
                       )}
-                      <button
-                        onClick={() => window.open(`https://wa.me/920000000000?text=I'd like to order ${item.name}`, '_blank')}
+                      <a
+                        href={whatsappLinkForOrder(item.name)}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="text-xs text-cream-200/60 hover:text-gold-400 transition-colors flex items-center gap-1 group/btn"
                       >
                         Order
                         <svg className="w-3 h-3 transition-transform group-hover/btn:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
-                      </button>
+                      </a>
                     </div>
                   </div>
                 </motion.div>
@@ -159,9 +158,9 @@ export function Menu({ onNavigate }: MenuProps) {
           {/* CTA */}
           <ScrollReveal delay={0.2}>
             <div className="text-center mt-12">
-              <button onClick={() => onNavigate('contact')} className="btn-primary">
-                View Full Menu & Order
-              </button>
+              <a href={WHATSAPP_LINKS.order} target="_blank" rel="noopener noreferrer" className="btn-primary inline-flex">
+                Order on WhatsApp
+              </a>
               <p className="text-xs text-cream-200/40 mt-4">
                 Prices available on request · Contact us for the complete menu
               </p>
